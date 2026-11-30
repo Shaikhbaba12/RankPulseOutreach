@@ -1,0 +1,8 @@
+{
+  "name": "RankPulse Outreach",
+  "description": "White-hat SEO guest posting, editorial niche edits, and digital PR agency founded by Sikandar Ali.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

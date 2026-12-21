@@ -11,7 +11,7 @@ export default function ContactFooter({ onOpenContact }: ContactFooterProps) {
       {/* Compact Call-to-Action Banner */}
       <section
         id="contact"
-        className="border-b border-white/[0.08] bg-[#0B0B0E] py-14 sm:py-16"
+        className="scroll-mt-16 border-b border-white/[0.08] bg-[#0B0B0E] py-14 sm:py-16"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-6 rounded-xl border border-[#D4AF37]/30 bg-gradient-to-br from-[#141418] via-[#111115] to-[#1A160D] p-7 sm:p-10 md:flex-row md:items-center">
@@ -56,23 +56,28 @@ export default function ContactFooter({ onOpenContact }: ContactFooterProps) {
               <p className="text-xs font-medium text-zinc-300">Navigation</p>
               <ul className="mt-3 space-y-2 text-sm text-zinc-400">
                 <li>
+                  <a href="#home" className="transition-colors hover:text-white">
+                    Home
+                  </a>
+                </li>
+                <li>
+                  <a href="#about" className="transition-colors hover:text-white">
+                    About
+                  </a>
+                </li>
+                <li>
                   <a href="#services" className="transition-colors hover:text-white">
                     Services
                   </a>
                 </li>
                 <li>
-                  <a href="#placements" className="transition-colors hover:text-white">
-                    Placements
+                  <a href="#websites-list" className="transition-colors hover:text-white">
+                    Websites List
                   </a>
                 </li>
                 <li>
-                  <a href="#process" className="transition-colors hover:text-white">
-                    Process
-                  </a>
-                </li>
-                <li>
-                  <a href="#faq" className="transition-colors hover:text-white">
-                    FAQ
+                  <a href="#blog" className="transition-colors hover:text-white">
+                    Blog
                   </a>
                 </li>
                 <li>
@@ -81,7 +86,7 @@ export default function ContactFooter({ onOpenContact }: ContactFooterProps) {
                     onClick={onOpenContact}
                     className="transition-colors hover:text-[#E5C158]"
                   >
-                    Contact Us
+                    Contact
                   </button>
                 </li>
               </ul>

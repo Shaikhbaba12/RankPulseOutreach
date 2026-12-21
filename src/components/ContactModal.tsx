@@ -198,8 +198,8 @@ export default function ContactModal({
             >
               {copiedField === 'email' ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-                  <span className="text-emerald-400">Copied</span>
+                  <Check className="h-3.5 w-3.5 text-[#10B981]" aria-hidden="true" />
+                  <span className="text-[#10B981]">Copied</span>
                 </>
               ) : (
                 <>
@@ -231,7 +231,7 @@ export default function ContactModal({
                 className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/10 text-zinc-300 transition-colors hover:border-[#D4AF37]/60 hover:text-white"
               >
                 {copiedField === 'whatsapp' ? (
-                  <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                  <Check className="h-3.5 w-3.5 text-[#10B981]" aria-hidden="true" />
                 ) : (
                   <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                 )}
@@ -253,7 +253,7 @@ export default function ContactModal({
         <div className="mt-6 border-t border-white/[0.08] pt-6">
           {submitted ? (
             <div className="py-4">
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
+              <div className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#10B981]/35 bg-[#10B981]/10 text-[#10B981]">
                 <Check className="h-5 w-5" aria-hidden="true" />
               </div>
               <h3 className="mt-4 font-display text-xl font-semibold text-white">
@@ -310,7 +310,7 @@ export default function ContactModal({
                     placeholder="Your name"
                     className="mt-1 h-10 w-full rounded-lg border border-white/10 bg-[#09090B] px-3 text-sm text-white placeholder:text-zinc-500 transition-colors focus:border-[#D4AF37] focus:outline-none"
                   />
-                  {errors.name && <p className="mt-1 text-xs text-rose-400">{errors.name}</p>}
+                  {errors.name && <p className="mt-1 text-xs text-[#E5C158]">{errors.name}</p>}
                 </div>
 
                 <div>
@@ -328,7 +328,7 @@ export default function ContactModal({
                     placeholder="you@company.com"
                     className="mt-1 h-10 w-full rounded-lg border border-white/10 bg-[#09090B] px-3 text-sm text-white placeholder:text-zinc-500 transition-colors focus:border-[#D4AF37] focus:outline-none"
                   />
-                  {errors.email && <p className="mt-1 text-xs text-rose-400">{errors.email}</p>}
+                  {errors.email && <p className="mt-1 text-xs text-[#E5C158]">{errors.email}</p>}
                 </div>
               </div>
 
@@ -350,7 +350,7 @@ export default function ContactModal({
                     className="mt-1 h-10 w-full rounded-lg border border-white/10 bg-[#09090B] px-3 text-sm text-white placeholder:text-zinc-500 transition-colors focus:border-[#D4AF37] focus:outline-none"
                   />
                   {errors.targetUrl && (
-                    <p className="mt-1 text-xs text-rose-400">{errors.targetUrl}</p>
+                    <p className="mt-1 text-xs text-[#E5C158]">{errors.targetUrl}</p>
                   )}
                 </div>
 
@@ -410,7 +410,7 @@ export default function ContactModal({
                   className="mt-1 w-full rounded-lg border border-white/10 bg-[#09090B] p-3 text-sm text-white placeholder:text-zinc-500 transition-colors focus:border-[#D4AF37] focus:outline-none"
                 />
                 {errors.message && (
-                  <p className="mt-1 text-xs text-rose-400">{errors.message}</p>
+                  <p className="mt-1 text-xs text-[#E5C158]">{errors.message}</p>
                 )}
               </div>
 

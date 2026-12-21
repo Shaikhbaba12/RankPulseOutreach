@@ -65,8 +65,8 @@ export default function PlacementsTable({
 
   return (
     <section
-      id="placements"
-      className="border-b border-white/[0.08] bg-[#09090B] py-16 sm:py-24"
+      id="websites-list"
+      className="scroll-mt-16 border-b border-white/[0.08] bg-[#09090B] py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -217,7 +217,7 @@ export default function PlacementsTable({
                         {site.price}
                       </td>
                       <td className="px-4 py-4 align-middle">
-                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#10B981]/35 bg-[#10B981]/10 px-2.5 py-0.5 text-xs font-medium text-[#10B981]">
                           <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                           <span>{site.status}</span>
                         </span>
@@ -251,7 +251,8 @@ export default function PlacementsTable({
               featured placements
             </span>
             <span>
-              Full live publisher sheet (1,200+ vetted domains) shared upon inquiry.
+              *Placeholder estimates shown until confirmed with latest live metrics. Full publisher
+              sheet (1,200+ vetted domains) shared upon inquiry.
             </span>
           </div>
         </div>

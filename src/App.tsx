@@ -2,10 +2,12 @@ import { useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import FounderProfile from './components/FounderProfile';
 import Services from './components/Services';
 import PlacementsTable from './components/PlacementsTable';
 import ProcessAndWhy from './components/ProcessAndWhy';
 import TestimonialsAndFaq from './components/TestimonialsAndFaq';
+import BlogSection from './components/BlogSection';
 import ContactFooter from './components/ContactFooter';
 import ContactModal from './components/ContactModal';
 
@@ -58,12 +60,13 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#09090B] text-[#F4F4F5]">
-        <Navbar onOpenContact={openContactModal} />
+        <Navbar />
         <main>
           <Hero
-            onExplorePlacements={() => scrollToSection('#placements')}
-            onGetQuote={openContactModal}
+            onExplorePlacements={() => scrollToSection('#websites-list')}
+            onGetQuote={() => scrollToSection('#contact')}
           />
+          <FounderProfile />
           <Services onSelectService={handleSelectService} />
           <PlacementsTable
             onRequestSite={handleRequestSite}
@@ -71,6 +74,7 @@ export default function App() {
           />
           <ProcessAndWhy />
           <TestimonialsAndFaq />
+          <BlogSection />
           <ContactFooter onOpenContact={openContactModal} />
         </main>
         <ContactModal

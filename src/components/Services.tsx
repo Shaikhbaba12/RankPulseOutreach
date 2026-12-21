@@ -10,7 +10,7 @@ export default function Services({ onSelectService }: ServicesProps) {
   return (
     <section
       id="services"
-      className="border-b border-white/[0.08] bg-[#0B0B0E] py-16 sm:py-24"
+      className="scroll-mt-16 border-b border-white/[0.08] bg-[#0B0B0E] py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -67,7 +67,7 @@ export default function Services({ onSelectService }: ServicesProps) {
                     {service.deliverables.map((item) => (
                       <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-300">
                         <Check
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AF37]"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]"
                           aria-hidden="true"
                         />
                         <span>{item}</span>

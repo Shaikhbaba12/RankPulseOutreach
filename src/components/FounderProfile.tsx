@@ -1,7 +1,19 @@
 import { useState } from 'react';
-import { motion } from 'motion/react';
-import { Check, User } from 'lucide-react';
-import { AGENCY_CONTACT, FOUNDER_PROFILE } from '../data/agencyData';
+import { User } from 'lucide-react';
+import { AGENCY_CONTACT } from '../data/agencyData';
+
+const TOP_STATS = [
+  { value: '150+', label: 'HAPPY CLIENTS', hasDot: false },
+  { value: '500+', label: 'CAMPAIGNS COMPLETED', hasDot: false },
+  { value: '35', label: 'ACTIVE PROJECTS', hasDot: true },
+  { value: '98%', label: 'SUCCESS RATE', hasDot: false },
+];
+
+const BOTTOM_STATS = [
+  { value: '300+', label: 'Guest Posts Published' },
+  { value: '120+', label: 'Outreach Campaigns' },
+  { value: '90+', label: 'Off-Page SEO Projects' },
+];
 
 export default function FounderProfile() {
   const [imgSrc, setImgSrc] = useState(AGENCY_CONTACT.founderImageUrl);
@@ -21,71 +33,138 @@ export default function FounderProfile() {
       className="scroll-mt-16 border-b border-white/[0.08] bg-[#09090B] py-16 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[320px_minmax(0,1fr)]"
+        {/* Horizontal scroll wrapper ensuring side-by-side layout on every screen */}
+        <div
+          className="overflow-x-auto pb-2"
+          style={{ WebkitOverflowScrolling: 'touch' }}
         >
-          {/* Left Profile Card */}
-          <article className="w-full shrink-0 rounded-2xl border border-amber-500/35 bg-zinc-950 p-5 lg:w-[320px]">
-            <div className="h-28 w-28 overflow-hidden rounded-xl border border-amber-400/50 bg-[#0A3A78]">
-              {!imgFailed ? (
-                <img
-                  src={imgSrc}
-                  alt={`${FOUNDER_PROFILE.name} — ${FOUNDER_PROFILE.bannerTitle} at ${AGENCY_CONTACT.brandName}`}
-                  referrerPolicy="no-referrer"
-                  onError={handleImgError}
-                  className="h-full w-full object-cover object-top"
-                />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center bg-zinc-900">
-                  <User className="h-10 w-10 text-[#D4AF37]" aria-hidden="true" />
-                </div>
-              )}
-            </div>
+          <div
+            className="mx-auto"
+            style={{
+              display: 'flex',
+              flexDirection: 'row',
+              flexWrap: 'nowrap',
+              gap: '20px',
+              minWidth: '960px',
+              width: '960px',
+              alignItems: 'stretch',
+            }}
+          >
+            {/* Left Card (320px fixed) */}
+            <article
+              style={{
+                width: '320px',
+                flex: '0 0 320px',
+                background: '#0d0d0d',
+                border: '1px solid rgba(250,204,21,0.55)',
+                borderRadius: '18px',
+                padding: '18px',
+                display: 'flex',
+                flexDirection: 'column',
+              }}
+            >
+              <div
+                style={{
+                  width: '100%',
+                  height: '290px',
+                  borderRadius: '14px',
+                  border: '1px solid rgba(250,204,21,0.35)',
+                  overflow: 'hidden',
+                  background: '#0A3A78',
+                }}
+              >
+                {!imgFailed ? (
+                  <img
+                    src={imgSrc}
+                    alt="Sikandar Ali — Founder & CEO at RankPulse Outreach"
+                    referrerPolicy="no-referrer"
+                    onError={handleImgError}
+                    style={{
+                      width: '100%',
+                      height: '290px',
+                      objectFit: 'cover',
+                      objectPosition: 'top',
+                      display: 'block',
+                    }}
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center bg-zinc-900">
+                    <User className="h-12 w-12 text-[#facc15]" aria-hidden="true" />
+                  </div>
+                )}
+              </div>
 
-            <p className="mt-5 font-mono-tabular text-[11px] font-medium tracking-[0.08em] text-[#10B981]">
-              JOINED: JANUARY 2021
-            </p>
-
-            <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-white">
-              {FOUNDER_PROFILE.name}
-            </h2>
-
-            <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-              {FOUNDER_PROFILE.bio}
-            </p>
-          </article>
-
-          {/* Right Dashboard Column */}
-          <div className="flex min-w-0 flex-col gap-4">
-            {/* Top Banner */}
-            <div className="rounded-2xl bg-gradient-to-r from-[#B88920] via-[#E5C158] to-[#D99B26] p-6 text-zinc-950">
-              <h3 className="font-display text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
-                {FOUNDER_PROFILE.bannerTitle}
-              </h3>
-              <p className="mt-1.5 text-sm font-medium text-zinc-900 sm:text-[15px]">
-                {FOUNDER_PROFILE.bannerSubtitle}
+              <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#eab308]">
+                FOUNDER &amp; CEO
               </p>
-            </div>
 
-            {/* 4 Stats Row */}
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {FOUNDER_PROFILE.topStats.map((stat) => {
-                const isActive = stat.label === 'ACTIVE PROJECTS';
-                const isSuccessRate = stat.label === 'SUCCESS RATE';
-                return (
+              <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-white">
+                Sikandar Ali
+              </h2>
+
+              <p className="mt-2.5 text-[13px] leading-relaxed text-zinc-300">
+                Sikandar Ali is the Founder and Lead SEO Specialist at RankPulse Outreach,
+                specializing in manual guest posting, blogger outreach, and high-authority link
+                building. He helps global brands scale organic search traffic with pre-vetted
+                placements.
+              </p>
+            </article>
+
+            {/* Right Column */}
+            <div
+              style={{
+                flex: 1,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '14px',
+                minWidth: 0,
+              }}
+            >
+              {/* Gold Banner */}
+              <div
+                style={{
+                  background: 'linear-gradient(90deg, #9a6b14, #e5b842, #b8861d)',
+                  borderRadius: '16px',
+                  padding: '18px 22px',
+                  color: '#09090b',
+                }}
+              >
+                <h3 className="font-display text-2xl font-bold tracking-tight text-[#09090b]">
+                  Founder &amp; CEO
+                </h3>
+                <p className="mt-1 text-sm font-medium text-[#1c1607]">
+                  Guest Posting • Blogger Outreach • Off-Page SEO • Link Building Expert
+                </p>
+              </div>
+
+              {/* 4 Stat Cards */}
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(4, 1fr)',
+                  gap: '12px',
+                }}
+              >
+                {TOP_STATS.map((stat) => (
                   <div
                     key={stat.label}
-                    className="flex min-h-[118px] flex-col items-center justify-center rounded-2xl border border-amber-500/30 bg-zinc-950 px-3 py-4 text-center transition-colors duration-150 hover:border-amber-400/55"
+                    style={{
+                      background: '#0d0d0d',
+                      border: '1px solid rgba(250,204,21,0.45)',
+                      borderRadius: '14px',
+                      padding: '16px',
+                      textAlign: 'center',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
                   >
-                    <span className="font-display font-mono-tabular text-2xl font-bold tracking-tight text-[#E5C158] sm:text-[28px]">
+                    <span className="font-display font-mono-tabular text-2xl font-bold tracking-tight text-[#facc15]">
                       {stat.value}
                     </span>
-                    <span className="mt-1 inline-flex items-center justify-center gap-1.5 text-[10px] font-medium leading-tight tracking-[0.05em] text-zinc-400 sm:text-[11px]">
-                      {isActive && (
+                    <span className="mt-1.5 inline-flex items-center justify-center gap-1.5 text-[10px] font-medium tracking-[0.06em] text-zinc-300">
+                      {stat.hasDot && (
                         <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
                           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10B981] opacity-75" />
                           <span className="relative inline-flex h-2 w-2 rounded-full bg-[#10B981]" />
@@ -93,68 +172,83 @@ export default function FounderProfile() {
                       )}
                       <span>{stat.label}</span>
                     </span>
-                    {isSuccessRate && (
-                      <span className="mt-2 inline-block whitespace-nowrap rounded-full border border-[#10B981]/35 bg-[#10B981]/10 px-2 py-0.5 text-[11px] font-medium leading-tight text-[#10B981]">
-                        <Check
-                          className="mr-1 inline-block h-3 w-3 align-[-1px]"
-                          aria-hidden="true"
-                        />
-                        Verified
-                      </span>
-                    )}
                   </div>
-                );
-              })}
-            </div>
-
-            {/* Progress Bar Card */}
-            <div className="rounded-2xl border border-amber-500/30 bg-zinc-950 px-5 py-5 sm:px-6">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-sm font-semibold text-white">
-                  {FOUNDER_PROFILE.progress.label}
-                </p>
-                <p className="font-mono-tabular text-xs font-semibold text-[#E5C158] sm:text-sm">
-                  {FOUNDER_PROFILE.progress.summary}
-                </p>
+                ))}
               </div>
 
+              {/* Progress Bar Card */}
               <div
-                role="progressbar"
-                aria-label={FOUNDER_PROFILE.progress.label}
-                aria-valuenow={FOUNDER_PROFILE.progress.percent}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                className="mt-3.5 h-2.5 w-full overflow-hidden rounded-full bg-white/[0.08]"
+                style={{
+                  background: '#0d0d0d',
+                  border: '1px solid rgba(250,204,21,0.45)',
+                  borderRadius: '14px',
+                  padding: '16px 20px',
+                }}
               >
-                <motion.div
-                  initial={{ scaleX: 0 }}
-                  whileInView={{ scaleX: FOUNDER_PROFILE.progress.percent / 100 }}
-                  viewport={{ once: true, amount: 0.4 }}
-                  transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                  style={{ transformOrigin: 'left center' }}
-                  className="h-full w-full rounded-full bg-gradient-to-r from-[#B88920] via-[#E5C158] to-[#10B981]"
-                />
-              </div>
-            </div>
-
-            {/* 3 Bottom Cards */}
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              {FOUNDER_PROFILE.bottomStats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="rounded-2xl border border-amber-500/30 bg-zinc-950 px-5 py-5 transition-colors duration-150 hover:border-amber-400/55"
-                >
-                  <p className="font-display font-mono-tabular text-2xl font-bold tracking-tight text-white">
-                    {stat.value}
-                  </p>
-                  <p className="mt-1 text-xs font-medium text-zinc-400 sm:text-sm">
-                    {stat.label}
-                  </p>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-sm font-semibold text-white">This Month Progress</span>
+                  <span className="font-mono-tabular text-sm font-semibold text-[#facc15]">
+                    28 / 35 Completed
+                  </span>
                 </div>
-              ))}
+
+                <div
+                  role="progressbar"
+                  aria-label="This Month Progress"
+                  aria-valuenow={80}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  style={{
+                    height: '10px',
+                    borderRadius: '999px',
+                    background: '#27272a',
+                    overflow: 'hidden',
+                    marginTop: '10px',
+                  }}
+                >
+                  <div
+                    style={{
+                      width: '80%',
+                      height: '100%',
+                      borderRadius: '999px',
+                      background: 'linear-gradient(90deg, #b45309, #facc15, #eab308)',
+                    }}
+                  />
+                </div>
+              </div>
+
+              {/* 3 Bottom Cards */}
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(3, 1fr)',
+                  gap: '12px',
+                  flex: 1,
+                }}
+              >
+                {BOTTOM_STATS.map((stat) => (
+                  <div
+                    key={stat.label}
+                    style={{
+                      background: '#0d0d0d',
+                      border: '1px solid rgba(250,204,21,0.45)',
+                      borderRadius: '14px',
+                      padding: '16px 18px',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <p className="font-display font-mono-tabular text-2xl font-bold tracking-tight text-[#facc15]">
+                      {stat.value}
+                    </p>
+                    <p className="mt-1 text-xs font-medium text-zinc-300">{stat.label}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

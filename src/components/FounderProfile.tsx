@@ -30,13 +30,16 @@ export default function FounderProfile() {
   return (
     <section
       id="about"
-      className="scroll-mt-16 border-b border-white/[0.08] bg-[#09090B] py-14 sm:py-16"
+      className="scroll-mt-16 border-b border-white/[0.08] bg-[#09090B] py-10 sm:py-12"
     >
       <div
-        className="overflow-x-auto"
         style={{
+          width: '100%',
+          maxWidth: '100%',
+          overflowX: 'auto',
           WebkitOverflowScrolling: 'touch',
-          padding: '0 12px 8px 12px',
+          padding: '0 8px 6px 8px',
+          boxSizing: 'border-box',
         }}
       >
         <div
@@ -44,37 +47,39 @@ export default function FounderProfile() {
             display: 'flex',
             flexDirection: 'row',
             flexWrap: 'nowrap',
-            gap: '14px',
-            minWidth: '820px',
-            width: '100%',
-            maxWidth: '980px',
+            gap: '10px',
+            width: '680px',
+            minWidth: '680px',
             margin: '0 auto',
             alignItems: 'stretch',
             boxSizing: 'border-box',
           }}
         >
-          {/* Left Card (250px fixed) */}
+          {/* Left Card (185px fixed) */}
           <article
             style={{
-              flex: '0 0 250px',
-              width: '250px',
+              flex: '0 0 185px',
+              width: '185px',
               background: '#0d0d0d',
               border: '1px solid rgba(250,204,21,0.55)',
-              borderRadius: '16px',
-              padding: '14px',
+              borderRadius: '14px',
+              padding: '10px',
               display: 'flex',
               flexDirection: 'column',
+              justifyContent: 'flex-start',
               boxSizing: 'border-box',
             }}
           >
             <div
               style={{
-                width: '100%',
-                height: '210px',
-                borderRadius: '12px',
-                border: '1px solid rgba(250,204,21,0.35)',
+                width: '86px',
+                height: '86px',
+                alignSelf: 'flex-start',
+                borderRadius: '10px',
+                border: '1px solid rgba(250,204,21,0.45)',
                 overflow: 'hidden',
-                background: '#0A3A78',
+                background: '#014685',
+                flexShrink: 0,
               }}
             >
               {!imgFailed ? (
@@ -85,84 +90,106 @@ export default function FounderProfile() {
                   onError={handleImgError}
                   style={{
                     width: '100%',
-                    height: '210px',
+                    height: '100%',
                     objectFit: 'cover',
-                    objectPosition: 'top',
+                    objectPosition: 'center top',
                     display: 'block',
-                    borderRadius: '12px',
                   }}
                 />
               ) : (
                 <div className="flex h-full w-full items-center justify-center bg-zinc-900">
-                  <User className="h-10 w-10 text-[#facc15]" aria-hidden="true" />
+                  <User className="h-7 w-7 text-[#facc15]" aria-hidden="true" />
                 </div>
               )}
             </div>
 
-            <p
-              style={{
-                marginTop: '12px',
-                fontSize: '10px',
-                fontWeight: 600,
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
-                color: '#eab308',
-              }}
-            >
-              FOUNDER &amp; CEO
-            </p>
+            <div style={{ marginTop: '8px' }}>
+              <p
+                style={{
+                  fontSize: '8.5px',
+                  fontWeight: 600,
+                  letterSpacing: '0.1em',
+                  textTransform: 'uppercase',
+                  color: '#eab308',
+                  lineHeight: 1.2,
+                }}
+              >
+                FOUNDER &amp; CEO
+              </p>
 
-            <h2
-              className="font-display"
-              style={{
-                marginTop: '3px',
-                fontSize: '16px',
-                fontWeight: 700,
-                color: '#ffffff',
-                lineHeight: 1.25,
-              }}
-            >
-              Sikandar Ali
-            </h2>
+              <h2
+                className="font-display"
+                style={{
+                  marginTop: '2px',
+                  fontSize: '13.5px',
+                  fontWeight: 700,
+                  color: '#ffffff',
+                  lineHeight: 1.2,
+                }}
+              >
+                Sikandar Ali
+              </h2>
 
-            <p
-              style={{
-                marginTop: '8px',
-                fontSize: '11px',
-                lineHeight: 1.55,
-                color: '#d4d4d8',
-              }}
-            >
-              Sikandar Ali is the Founder and Lead SEO Specialist at RankPulse Outreach,
-              specializing in manual guest posting, blogger outreach, and high-authority link
-              building. He helps global brands scale organic search traffic with pre-vetted
-              placements.
-            </p>
+              <p
+                style={{
+                  marginTop: '5px',
+                  fontSize: '9px',
+                  lineHeight: 1.38,
+                  color: '#d4d4d8',
+                }}
+              >
+                Sikandar Ali is the Founder and Lead SEO Specialist at RankPulse Outreach,
+                specializing in manual guest posting, blogger outreach, and high-authority link
+                building. He helps global brands scale organic search traffic with pre-vetted
+                placements.
+              </p>
+            </div>
           </article>
 
           {/* Right Column */}
           <div
             style={{
-              flex: 1,
+              flex: '1 1 auto',
               minWidth: 0,
               display: 'flex',
               flexDirection: 'column',
-              gap: '10px',
+              gap: '6px',
+              overflow: 'hidden',
+              justifyContent: 'space-between',
+              boxSizing: 'border-box',
             }}
           >
             {/* Gold Banner */}
             <div
               style={{
                 background: 'linear-gradient(90deg, #9a6b14, #e5b842, #b8861d)',
-                borderRadius: '14px',
-                padding: '13px 18px',
+                borderRadius: '10px',
+                padding: '10px 14px',
                 color: '#09090b',
+                boxSizing: 'border-box',
               }}
             >
-              <h3 className="font-display text-xl font-bold tracking-tight text-[#09090b]">
+              <h3
+                className="font-display"
+                style={{
+                  fontSize: '14px',
+                  fontWeight: 700,
+                  lineHeight: 1.2,
+                  color: '#09090b',
+                  letterSpacing: '-0.01em',
+                }}
+              >
                 Founder &amp; CEO
               </h3>
-              <p className="mt-0.5 text-xs font-medium text-[#1c1607]">
+              <p
+                style={{
+                  marginTop: '2px',
+                  fontSize: '9.5px',
+                  fontWeight: 500,
+                  lineHeight: 1.25,
+                  color: '#1c1607',
+                }}
+              >
                 Guest Posting • Blogger Outreach • Off-Page SEO • Link Building Expert
               </p>
             </div>
@@ -172,7 +199,10 @@ export default function FounderProfile() {
               style={{
                 display: 'grid',
                 gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
-                gap: '10px',
+                gap: '6px',
+                width: '100%',
+                flex: 1,
+                boxSizing: 'border-box',
               }}
             >
               {TOP_STATS.map((stat) => (
@@ -181,19 +211,43 @@ export default function FounderProfile() {
                   style={{
                     background: '#0d0d0d',
                     border: '1px solid rgba(250,204,21,0.45)',
-                    borderRadius: '12px',
-                    padding: '12px 10px',
+                    borderRadius: '10px',
+                    padding: '7px 4px',
                     textAlign: 'center',
                     display: 'flex',
                     flexDirection: 'column',
                     alignItems: 'center',
                     justifyContent: 'center',
+                    minWidth: 0,
+                    boxSizing: 'border-box',
                   }}
                 >
-                  <span className="font-display font-mono-tabular text-xl font-bold tracking-tight text-[#facc15]">
+                  <span
+                    className="font-display font-mono-tabular"
+                    style={{
+                      fontSize: '14px',
+                      fontWeight: 700,
+                      lineHeight: 1.15,
+                      color: '#facc15',
+                    }}
+                  >
                     {stat.value}
                   </span>
-                  <span className="mt-1 inline-flex items-center justify-center gap-1.5 text-[10px] font-medium leading-tight tracking-[0.04em] text-zinc-300">
+                  <span
+                    style={{
+                      marginTop: '2px',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '3px',
+                      fontSize: '7.5px',
+                      fontWeight: 500,
+                      lineHeight: 1.2,
+                      letterSpacing: '0.01em',
+                      color: '#d4d4d8',
+                      textAlign: 'center',
+                    }}
+                  >
                     {stat.hasDot && (
                       <span className="relative flex h-1.5 w-1.5 shrink-0" aria-hidden="true">
                         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10B981] opacity-75" />
@@ -211,13 +265,20 @@ export default function FounderProfile() {
               style={{
                 background: '#0d0d0d',
                 border: '1px solid rgba(250,204,21,0.45)',
-                borderRadius: '12px',
-                padding: '12px 16px',
+                borderRadius: '10px',
+                padding: '10px 12px',
+                width: '100%',
+                boxSizing: 'border-box',
               }}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-white">This Month Progress</span>
-                <span className="font-mono-tabular text-xs font-semibold text-[#facc15]">
+                <span style={{ fontSize: '10px', fontWeight: 600, color: '#ffffff' }}>
+                  This Month Progress
+                </span>
+                <span
+                  className="font-mono-tabular"
+                  style={{ fontSize: '10px', fontWeight: 600, color: '#facc15' }}
+                >
                   28 / 35 Completed
                 </span>
               </div>
@@ -229,11 +290,11 @@ export default function FounderProfile() {
                 aria-valuemin={0}
                 aria-valuemax={100}
                 style={{
-                  height: '9px',
+                  height: '6px',
                   borderRadius: '999px',
                   background: '#27272a',
                   overflow: 'hidden',
-                  marginTop: '8px',
+                  marginTop: '5px',
                 }}
               >
                 <div
@@ -252,8 +313,10 @@ export default function FounderProfile() {
               style={{
                 display: 'grid',
                 gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
-                gap: '10px',
+                gap: '6px',
+                width: '100%',
                 flex: 1,
+                boxSizing: 'border-box',
               }}
             >
               {BOTTOM_STATS.map((stat) => (
@@ -262,23 +325,50 @@ export default function FounderProfile() {
                   style={{
                     background: '#0d0d0d',
                     border: '1px solid rgba(250,204,21,0.45)',
-                    borderRadius: '12px',
-                    padding: '12px 14px',
+                    borderRadius: '10px',
+                    padding: '7px 10px',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'center',
+                    minWidth: 0,
+                    boxSizing: 'border-box',
                   }}
                 >
-                  <p className="font-display font-mono-tabular text-xl font-bold tracking-tight text-[#facc15]">
+                  <p
+                    className="font-display font-mono-tabular"
+                    style={{
+                      fontSize: '13.5px',
+                      fontWeight: 700,
+                      lineHeight: 1.15,
+                      color: '#facc15',
+                    }}
+                  >
                     {stat.value}
                   </p>
-                  <p className="mt-1 text-[11px] font-medium text-zinc-300">{stat.label}</p>
+                  <p
+                    style={{
+                      marginTop: '2px',
+                      fontSize: '8.5px',
+                      fontWeight: 500,
+                      lineHeight: 1.2,
+                      color: '#d4d4d8',
+                      whiteSpace: 'nowrap',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                    }}
+                  >
+                    {stat.label}
+                  </p>
                 </div>
               ))}
             </div>
           </div>
         </div>
       </div>
+
+      <p className="mt-1.5 text-center text-[10px] tracking-wide text-zinc-400 md:hidden">
+        Swipe left/right to view full card
+      </p>
     </section>
   );
 }

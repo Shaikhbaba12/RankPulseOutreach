@@ -1,24 +1,25 @@
 import { useMemo, useState } from 'react';
-import { ArrowUpDown, CheckCircle2, Search, ArrowUpRight } from 'lucide-react';
-import { SAMPLE_PLACEMENTS, type PlacementSite } from '../data/agencyData';
+import { ArrowUpDown, CheckCircle2, Search, ArrowUpRight, MessageCircle } from 'lucide-react';
+import {
+  SAMPLE_PLACEMENTS,
+  buildWhatsAppQuoteHref,
+  type PlacementSite,
+} from '../data/agencyData';
 
 interface PlacementsTableProps {
-  onRequestSite: (siteName: string, niche: string) => void;
   onRequestLiveInventory: () => void;
 }
 
 const CATEGORIES: Array<'All' | PlacementSite['category']> = [
   'All',
-  'Tech & SaaS',
-  'Business & Marketing',
   'Lifestyle & Home',
   'Entertainment & Media',
+  'Tech & SaaS',
 ];
 
 type SortField = 'default' | 'da' | 'traffic';
 
 export default function PlacementsTable({
-  onRequestSite,
   onRequestLiveInventory,
 }: PlacementsTableProps) {
   const [searchQuery, setSearchQuery] = useState('');
@@ -139,14 +140,121 @@ export default function PlacementsTable({
             </div>
           </div>
 
-          {/* Responsive Table */}
-          <div className="overflow-x-auto rounded-lg border border-white/[0.08] bg-[#09090B]">
-            <table className="w-full min-w-[820px] border-collapse text-left">
+          {/* Currency & Escrow Note */}
+          <div className="rounded-lg border border-[#D4AF37]/25 bg-[#0D0D11] px-3.5 py-2.5 text-xs leading-relaxed text-zinc-300">
+            <span className="font-semibold text-[#E5C158]">USD</span> for international buyers
+            <span className="mx-2 text-zinc-600">•</span>
+            Escrow via{' '}
+            <a
+              href="https://www.fiverr.com/SikandarAli99"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-white underline decoration-[#D4AF37]/50 underline-offset-2 transition-colors hover:text-[#E5C158]"
+            >
+              Fiverr @SikandarAli99
+            </a>{' '}
+            &amp;{' '}
+            <a
+              href="https://www.seoclerks.com/user/SikandarAli99"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-white underline decoration-[#D4AF37]/50 underline-offset-2 transition-colors hover:text-[#E5C158]"
+            >
+              SEOClerks SikandarAli99
+            </a>
+          </div>
+
+          {/* Mobile Compact Cards (no crowding or awkward wrapping) */}
+          <div className="space-y-3 md:hidden">
+            {filteredPlacements.length === 0 ? (
+              <div className="rounded-lg border border-white/[0.08] bg-[#09090B] px-4 py-10 text-center">
+                <p className="text-sm font-medium text-zinc-200">
+                  No sample placements matched your filter.
+                </p>
+                <p className="mt-1 text-xs text-zinc-400">
+                  Try clearing your search or request our full live publisher sheet.
+                </p>
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="mt-4 inline-flex min-h-[40px] items-center justify-center rounded-lg border border-white/15 px-4 py-2 text-xs font-medium text-zinc-200 transition-colors hover:border-[#D4AF37] hover:text-white"
+                >
+                  Reset Filters
+                </button>
+              </div>
+            ) : (
+              filteredPlacements.map((site) => (
+                <article
+                  key={site.id}
+                  className="rounded-lg border border-white/[0.08] bg-[#09090B] p-4"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <h3 className="truncate font-medium text-white">{site.website}</h3>
+                      <p className="mt-0.5 text-xs text-zinc-400">
+                        {site.niche} · {site.notes}
+                      </p>
+                    </div>
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#10B981]/35 bg-[#10B981]/10 px-2 py-0.5 text-[11px] font-medium text-[#10B981]">
+                      <CheckCircle2 className="h-3 w-3 shrink-0" aria-hidden="true" />
+                      <span>{site.status}</span>
+                    </span>
+                  </div>
+
+                  {/* Compact Non-Wrapping Metric Pills */}
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <span className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-[#141418] px-2.5 py-1 font-mono-tabular text-[11px] text-zinc-200 whitespace-nowrap">
+                      <span className="text-zinc-400">DA</span>
+                      <span className="font-semibold text-[#E5C158]">{site.da}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-[#141418] px-2.5 py-1 font-mono-tabular text-[11px] text-zinc-200 whitespace-nowrap">
+                      <span className="text-zinc-400">DR</span>
+                      <span className="font-semibold text-[#E5C158]">{site.dr}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-[#141418] px-2.5 py-1 font-mono-tabular text-[11px] text-zinc-200 whitespace-nowrap">
+                      <span className="text-zinc-400">Traffic</span>
+                      <span className="font-semibold text-white">{site.estTraffic}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-[#141418] px-2.5 py-1 font-mono-tabular text-[11px] text-zinc-300 whitespace-nowrap">
+                      <span className="text-zinc-400">TAT</span>
+                      <span>{site.turnaround}</span>
+                    </span>
+                  </div>
+
+                  <div className="mt-3.5 flex items-center justify-between gap-3 border-t border-white/[0.06] pt-3">
+                    <div className="min-w-0">
+                      <span className="inline-flex items-center rounded-md border border-[#D4AF37]/40 bg-[#D4AF37]/10 px-2.5 py-0.5 font-mono-tabular text-xs font-semibold text-[#E5C158] whitespace-nowrap">
+                        {site.priceUsd}
+                      </span>
+                      <p className="mt-1 text-[10px] font-medium text-zinc-400">
+                        USD Rate
+                      </p>
+                    </div>
+
+                    <a
+                      href={buildWhatsAppQuoteHref(site.domain, site.niche, site.priceUsd)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Order placement on ${site.domain} via WhatsApp`}
+                      className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-md border border-[#10B981]/45 bg-[#10B981]/15 px-4 py-2 text-xs font-semibold text-[#10B981] transition-colors hover:bg-[#10B981] hover:text-[#09090B] whitespace-nowrap"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span>Order</span>
+                    </a>
+                  </div>
+                </article>
+              ))
+            )}
+          </div>
+
+          {/* Desktop / Tablet Sortable Table */}
+          <div className="hidden overflow-x-auto rounded-lg border border-white/[0.08] bg-[#09090B] md:block">
+            <table className="w-full min-w-[920px] border-collapse text-left">
               <thead>
                 <tr className="border-b border-white/[0.08] bg-[#141418] text-xs font-medium text-zinc-400">
-                  <th className="px-4 py-3.5">Website</th>
-                  <th className="px-4 py-3.5">Niche</th>
-                  <th className="px-4 py-3.5">
+                  <th className="px-4 py-3.5 whitespace-nowrap">Website</th>
+                  <th className="px-4 py-3.5 whitespace-nowrap">Niche</th>
+                  <th className="px-4 py-3.5 whitespace-nowrap">
                     <button
                       type="button"
                       onClick={() => toggleSort('da')}
@@ -156,7 +264,7 @@ export default function PlacementsTable({
                       <ArrowUpDown className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                   </th>
-                  <th className="px-4 py-3.5">
+                  <th className="px-4 py-3.5 whitespace-nowrap">
                     <button
                       type="button"
                       onClick={() => toggleSort('traffic')}
@@ -166,16 +274,15 @@ export default function PlacementsTable({
                       <ArrowUpDown className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                   </th>
-                  <th className="px-4 py-3.5">Turnaround</th>
-                  <th className="px-4 py-3.5">Price</th>
-                  <th className="px-4 py-3.5">Status</th>
-                  <th className="px-4 py-3.5 text-right">Action</th>
+                  <th className="px-4 py-3.5 whitespace-nowrap">Turnaround</th>
+                  <th className="px-4 py-3.5 whitespace-nowrap">Status</th>
+                  <th className="px-4 py-3.5 text-right whitespace-nowrap">Price &amp; Order</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/[0.06] text-sm">
                 {filteredPlacements.length === 0 ? (
                   <tr>
-                    <td colSpan={8} className="px-4 py-12 text-center">
+                    <td colSpan={7} className="px-4 py-12 text-center">
                       <p className="text-sm font-medium text-zinc-200">
                         No sample placements matched your filter.
                       </p>
@@ -198,38 +305,48 @@ export default function PlacementsTable({
                       className="transition-colors duration-150 hover:bg-white/[0.03]"
                     >
                       <td className="px-4 py-4 align-middle">
-                        <div className="font-medium text-white">{site.website}</div>
-                        <div className="mt-0.5 text-xs text-zinc-400">{site.notes}</div>
+                        <div className="font-medium text-white whitespace-nowrap">{site.website}</div>
+                        <div className="mt-0.5 text-xs text-zinc-400 whitespace-nowrap">{site.notes}</div>
                       </td>
-                      <td className="px-4 py-4 align-middle text-zinc-300">{site.niche}</td>
-                      <td className="px-4 py-4 align-middle font-mono-tabular text-zinc-200">
+                      <td className="px-4 py-4 align-middle text-zinc-300 whitespace-nowrap">{site.niche}</td>
+                      <td className="px-4 py-4 align-middle font-mono-tabular text-zinc-200 whitespace-nowrap">
                         <span>DA {site.da}</span>
                         <span className="mx-1.5 text-zinc-600">/</span>
                         <span>DR {site.dr}</span>
                       </td>
-                      <td className="px-4 py-4 align-middle font-mono-tabular text-zinc-200">
+                      <td className="px-4 py-4 align-middle font-mono-tabular text-zinc-200 whitespace-nowrap">
                         {site.estTraffic}
                       </td>
-                      <td className="px-4 py-4 align-middle font-mono-tabular text-zinc-300">
+                      <td className="px-4 py-4 align-middle font-mono-tabular text-zinc-300 whitespace-nowrap">
                         {site.turnaround}
                       </td>
-                      <td className="px-4 py-4 align-middle font-mono-tabular text-zinc-200">
-                        {site.price}
-                      </td>
-                      <td className="px-4 py-4 align-middle">
+                      <td className="px-4 py-4 align-middle whitespace-nowrap">
                         <span className="inline-flex items-center gap-1.5 rounded-full border border-[#10B981]/35 bg-[#10B981]/10 px-2.5 py-0.5 text-xs font-medium text-[#10B981]">
                           <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                           <span>{site.status}</span>
                         </span>
                       </td>
-                      <td className="px-4 py-4 align-middle text-right">
-                        <button
-                          type="button"
-                          onClick={() => onRequestSite(site.website, site.niche)}
-                          className="inline-flex min-h-[36px] items-center justify-center rounded-md border border-white/15 px-3 py-1.5 text-xs font-medium text-zinc-200 transition-colors duration-150 hover:border-[#D4AF37] hover:bg-[#D4AF37]/10 hover:text-[#E5C158] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] whitespace-nowrap"
-                        >
-                          Request Rate
-                        </button>
+                      <td className="px-4 py-4 align-middle text-right whitespace-nowrap">
+                        <div className="inline-flex items-center justify-end gap-3">
+                          <div className="text-right">
+                            <span className="inline-flex items-center rounded-md border border-[#D4AF37]/40 bg-[#D4AF37]/10 px-2.5 py-0.5 font-mono-tabular text-xs font-semibold text-[#E5C158] whitespace-nowrap">
+                              {site.priceUsd}
+                            </span>
+                            <div className="mt-0.5 text-[10px] font-medium text-zinc-400">
+                              USD Rate
+                            </div>
+                          </div>
+                          <a
+                            href={buildWhatsAppQuoteHref(site.domain, site.niche, site.priceUsd)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Order placement on ${site.domain} via WhatsApp`}
+                            className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-md border border-[#10B981]/45 bg-[#10B981]/15 px-3.5 py-1.5 text-xs font-semibold text-[#10B981] transition-colors duration-150 hover:bg-[#10B981] hover:text-[#09090B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981] whitespace-nowrap"
+                          >
+                            <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                            <span>Order</span>
+                          </a>
+                        </div>
                       </td>
                     </tr>
                   ))

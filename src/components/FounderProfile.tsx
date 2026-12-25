@@ -1,374 +1,177 @@
-import { useState } from 'react';
-import { User } from 'lucide-react';
+import {
+  BarChart3,
+  CheckCircle2,
+  Clock,
+  Link2,
+  MessageCircle,
+  Search,
+  ShieldCheck,
+  TrendingUp,
+} from 'lucide-react';
 import { AGENCY_CONTACT } from '../data/agencyData';
 
-const TOP_STATS = [
-  { value: '150+', label: 'HAPPY CLIENTS', hasDot: false },
-  { value: '500+', label: 'CAMPAIGNS COMPLETED', hasDot: false },
-  { value: '35', label: 'ACTIVE PROJECTS', hasDot: true },
-  { value: '98%', label: 'SUCCESS RATE', hasDot: false },
+interface MetricCardItem {
+  id: string;
+  title: string;
+  primaryLabel: string;
+  secondaryLabel: string;
+  icon: 'traffic' | 'keywords' | 'backlinks' | 'da' | 'dr' | 'turnaround';
+}
+
+const AUTHORITY_METRICS: MetricCardItem[] = [
+  {
+    id: 'organic-traffic',
+    title: 'Organic Traffic',
+    primaryLabel: 'Verified on Request',
+    secondaryLabel: 'Real Visitors',
+    icon: 'traffic',
+  },
+  {
+    id: 'keyword-rankings',
+    title: 'Keyword Rankings',
+    primaryLabel: 'Niche SERP Focus',
+    secondaryLabel: 'Editorial Relevance',
+    icon: 'keywords',
+  },
+  {
+    id: 'backlinks',
+    title: 'Backlinks',
+    primaryLabel: 'Dofollow Editorial',
+    secondaryLabel: 'In-Content Placement',
+    icon: 'backlinks',
+  },
+  {
+    id: 'domain-authority',
+    title: 'Domain Authority (DA)',
+    primaryLabel: 'Vetted per Domain',
+    secondaryLabel: 'Clean Link Profile',
+    icon: 'da',
+  },
+  {
+    id: 'domain-rating',
+    title: 'Domain Rating (DR)',
+    primaryLabel: 'Checked Before Order',
+    secondaryLabel: 'Live Tool Review',
+    icon: 'dr',
+  },
+  {
+    id: 'turnaround-escrow',
+    title: 'Turnaround & Escrow',
+    primaryLabel: '2–5 Days • Fiverr / SEOClerks',
+    secondaryLabel: 'Protected Delivery',
+    icon: 'turnaround',
+  },
 ];
 
-const BOTTOM_STATS = [
-  { value: '300+', label: 'Guest Posts Published' },
-  { value: '120+', label: 'Outreach Campaigns' },
-  { value: '90+', label: 'Off-Page SEO Projects' },
-];
+function MetricIcon({ kind }: { kind: MetricCardItem['icon'] }) {
+  switch (kind) {
+    case 'traffic':
+      return <TrendingUp className="h-4 w-4 text-[#E5C158]" aria-hidden="true" />;
+    case 'keywords':
+      return <Search className="h-4 w-4 text-[#E5C158]" aria-hidden="true" />;
+    case 'backlinks':
+      return <Link2 className="h-4 w-4 text-[#E5C158]" aria-hidden="true" />;
+    case 'da':
+      return <ShieldCheck className="h-4 w-4 text-[#E5C158]" aria-hidden="true" />;
+    case 'dr':
+      return <BarChart3 className="h-4 w-4 text-[#E5C158]" aria-hidden="true" />;
+    case 'turnaround':
+      return <Clock className="h-4 w-4 text-[#E5C158]" aria-hidden="true" />;
+  }
+}
 
 export default function FounderProfile() {
-  const [imgSrc, setImgSrc] = useState(AGENCY_CONTACT.founderImageUrl);
-  const [imgFailed, setImgFailed] = useState(false);
-
-  const handleImgError = () => {
-    if (imgSrc !== AGENCY_CONTACT.founderCardFallbackUrl) {
-      setImgSrc(AGENCY_CONTACT.founderCardFallbackUrl);
-    } else {
-      setImgFailed(true);
-    }
-  };
+  const metricsQuoteHref = `${AGENCY_CONTACT.whatsappHref}?text=${encodeURIComponent(
+    "Hi Sikandar, I'd like to request a domain metrics audit (Organic Traffic, Keyword Rankings, Backlinks, DA, DR, and turnaround/pricing) for RankPulse Outreach publishers."
+  )}`;
 
   return (
     <section
       id="about"
-      className="scroll-mt-16 border-b border-white/[0.08] bg-[#09090B] py-10 sm:py-12"
+      className="scroll-mt-16 border-b border-white/[0.08] bg-[#09090B] py-14 sm:py-16"
     >
-      <div
-        style={{
-          width: '100%',
-          maxWidth: '100%',
-          overflowX: 'auto',
-          WebkitOverflowScrolling: 'touch',
-          padding: '0 8px 6px 8px',
-          boxSizing: 'border-box',
-        }}
-      >
-        <div
-          style={{
-            display: 'flex',
-            flexDirection: 'row',
-            flexWrap: 'nowrap',
-            gap: '10px',
-            width: '680px',
-            minWidth: '680px',
-            margin: '0 auto',
-            alignItems: 'stretch',
-            boxSizing: 'border-box',
-          }}
-        >
-          {/* Left Card (185px fixed) */}
-          <article
-            style={{
-              flex: '0 0 185px',
-              width: '185px',
-              background: '#0d0d0d',
-              border: '1px solid rgba(250,204,21,0.55)',
-              borderRadius: '14px',
-              padding: '10px',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'flex-start',
-              boxSizing: 'border-box',
-            }}
-          >
-            <div
-              style={{
-                width: '86px',
-                height: '86px',
-                alignSelf: 'flex-start',
-                borderRadius: '10px',
-                border: '1px solid rgba(250,204,21,0.45)',
-                overflow: 'hidden',
-                background: '#014685',
-                flexShrink: 0,
-              }}
-            >
-              {!imgFailed ? (
-                <img
-                  src={imgSrc}
-                  alt="Sikandar Ali — Founder & CEO at RankPulse Outreach"
-                  referrerPolicy="no-referrer"
-                  onError={handleImgError}
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    objectPosition: 'center top',
-                    display: 'block',
-                  }}
-                />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center bg-zinc-900">
-                  <User className="h-7 w-7 text-[#facc15]" aria-hidden="true" />
-                </div>
-              )}
-            </div>
-
-            <div style={{ marginTop: '8px' }}>
-              <p
-                style={{
-                  fontSize: '8.5px',
-                  fontWeight: 600,
-                  letterSpacing: '0.1em',
-                  textTransform: 'uppercase',
-                  color: '#eab308',
-                  lineHeight: 1.2,
-                }}
-              >
-                FOUNDER &amp; CEO
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="overflow-hidden rounded-2xl border border-[#D4AF37]/35 bg-[#111115] shadow-2xl">
+          {/* Panel Header */}
+          <div className="flex flex-col gap-4 border-b border-white/[0.08] bg-gradient-to-r from-[#17140B] via-[#111115] to-[#111115] px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#D4AF37]">
+                About {AGENCY_CONTACT.brandName}
               </p>
-
               <h2
-                className="font-display"
-                style={{
-                  marginTop: '2px',
-                  fontSize: '13.5px',
-                  fontWeight: 700,
-                  color: '#ffffff',
-                  lineHeight: 1.2,
-                }}
+                className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl"
+                style={{ textWrap: 'balance' }}
               >
-                Sikandar Ali
+                SEO &amp; Authority Metrics Panel
               </h2>
-
-              <p
-                style={{
-                  marginTop: '5px',
-                  fontSize: '9px',
-                  lineHeight: 1.38,
-                  color: '#d4d4d8',
-                }}
-              >
-                Sikandar Ali is the Founder and Lead SEO Specialist at RankPulse Outreach,
-                specializing in manual guest posting, blogger outreach, and high-authority link
-                building. He helps global brands scale organic search traffic with pre-vetted
-                placements.
-              </p>
-            </div>
-          </article>
-
-          {/* Right Column */}
-          <div
-            style={{
-              flex: '1 1 auto',
-              minWidth: 0,
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '6px',
-              overflow: 'hidden',
-              justifyContent: 'space-between',
-              boxSizing: 'border-box',
-            }}
-          >
-            {/* Gold Banner */}
-            <div
-              style={{
-                background: 'linear-gradient(90deg, #9a6b14, #e5b842, #b8861d)',
-                borderRadius: '10px',
-                padding: '10px 14px',
-                color: '#09090b',
-                boxSizing: 'border-box',
-              }}
-            >
-              <h3
-                className="font-display"
-                style={{
-                  fontSize: '14px',
-                  fontWeight: 700,
-                  lineHeight: 1.2,
-                  color: '#09090b',
-                  letterSpacing: '-0.01em',
-                }}
-              >
-                Founder &amp; CEO
-              </h3>
-              <p
-                style={{
-                  marginTop: '2px',
-                  fontSize: '9.5px',
-                  fontWeight: 500,
-                  lineHeight: 1.25,
-                  color: '#1c1607',
-                }}
-              >
-                Guest Posting • Blogger Outreach • Off-Page SEO • Link Building Expert
+              <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">
+                Quality standards led by {AGENCY_CONTACT.founderRole} {AGENCY_CONTACT.founder} since{' '}
+                {AGENCY_CONTACT.since} — every candidate publisher is screened before you order.
               </p>
             </div>
 
-            {/* 4 Stat Cards */}
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
-                gap: '6px',
-                width: '100%',
-                flex: 1,
-                boxSizing: 'border-box',
-              }}
-            >
-              {TOP_STATS.map((stat) => (
-                <div
-                  key={stat.label}
-                  style={{
-                    background: '#0d0d0d',
-                    border: '1px solid rgba(250,204,21,0.45)',
-                    borderRadius: '10px',
-                    padding: '7px 4px',
-                    textAlign: 'center',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    minWidth: 0,
-                    boxSizing: 'border-box',
-                  }}
+            <span className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-[#10B981]/35 bg-[#10B981]/10 px-3.5 py-1.5 text-xs font-medium text-[#10B981] whitespace-nowrap">
+              <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10B981] opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#10B981]" />
+              </span>
+              <span>Live Verification</span>
+            </span>
+          </div>
+
+          {/* 2x3 Mobile / 3x2 Desktop Compact Metrics Grid */}
+          <div className="p-4 sm:p-8">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3">
+              {AUTHORITY_METRICS.map((metric) => (
+                <article
+                  key={metric.id}
+                  className="flex min-w-0 flex-col justify-between rounded-xl border border-white/[0.08] bg-[#09090B] p-3.5 transition-colors duration-150 hover:border-[#D4AF37]/45 sm:p-5"
                 >
-                  <span
-                    className="font-display font-mono-tabular"
-                    style={{
-                      fontSize: '14px',
-                      fontWeight: 700,
-                      lineHeight: 1.15,
-                      color: '#facc15',
-                    }}
-                  >
-                    {stat.value}
-                  </span>
-                  <span
-                    style={{
-                      marginTop: '2px',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: '3px',
-                      fontSize: '7.5px',
-                      fontWeight: 500,
-                      lineHeight: 1.2,
-                      letterSpacing: '0.01em',
-                      color: '#d4d4d8',
-                      textAlign: 'center',
-                    }}
-                  >
-                    {stat.hasDot && (
-                      <span className="relative flex h-1.5 w-1.5 shrink-0" aria-hidden="true">
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10B981] opacity-75" />
-                        <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#10B981]" />
-                      </span>
-                    )}
-                    <span>{stat.label}</span>
-                  </span>
-                </div>
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#D4AF37]/30 bg-[#D4AF37]/10 sm:h-9 sm:w-9">
+                      <MetricIcon kind={metric.icon} />
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[10px] font-medium text-[#10B981] sm:gap-1.5 sm:text-[11px]">
+                      <CheckCircle2 className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+                      <span>Active</span>
+                    </span>
+                  </div>
+
+                  <div className="mt-3 sm:mt-4">
+                    <p className="text-[10px] font-medium uppercase leading-snug tracking-[0.06em] text-zinc-400 sm:text-xs sm:tracking-[0.08em]">
+                      {metric.title}
+                    </p>
+                    <p className="mt-1 font-display text-[13px] font-semibold leading-snug tracking-tight text-[#E5C158] sm:mt-1.5 sm:text-base lg:text-lg">
+                      {metric.primaryLabel}
+                    </p>
+                    <p className="mt-0.5 text-[11px] leading-snug text-zinc-400 sm:mt-1 sm:text-xs">
+                      {metric.secondaryLabel}
+                    </p>
+                  </div>
+                </article>
               ))}
             </div>
 
-            {/* Progress Bar Card */}
-            <div
-              style={{
-                background: '#0d0d0d',
-                border: '1px solid rgba(250,204,21,0.45)',
-                borderRadius: '10px',
-                padding: '10px 12px',
-                width: '100%',
-                boxSizing: 'border-box',
-              }}
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span style={{ fontSize: '10px', fontWeight: 600, color: '#ffffff' }}>
-                  This Month Progress
-                </span>
-                <span
-                  className="font-mono-tabular"
-                  style={{ fontSize: '10px', fontWeight: 600, color: '#facc15' }}
-                >
-                  28 / 35 Completed
-                </span>
-              </div>
+            {/* Bottom Transparency Note & Request CTA */}
+            <div className="mt-4 flex flex-col gap-3 rounded-xl border border-[#D4AF37]/25 bg-[#0D0D11] px-4 py-3.5 sm:mt-6 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-5 sm:py-4">
+              <p className="text-xs leading-relaxed text-zinc-300 sm:text-sm">
+                Exact metrics are shared per publisher before placement — no inflated or fabricated
+                scores.
+              </p>
 
-              <div
-                role="progressbar"
-                aria-label="This Month Progress"
-                aria-valuenow={80}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                style={{
-                  height: '6px',
-                  borderRadius: '999px',
-                  background: '#27272a',
-                  overflow: 'hidden',
-                  marginTop: '5px',
-                }}
+              <a
+                href={metricsQuoteHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2 rounded-lg bg-[#D4AF37] px-5 py-2.5 text-sm font-semibold text-[#09090B] transition-colors duration-150 hover:bg-[#E5C158] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5C158] whitespace-nowrap"
               >
-                <div
-                  style={{
-                    width: '80%',
-                    height: '100%',
-                    borderRadius: '999px',
-                    background: 'linear-gradient(90deg, #b45309, #facc15, #eab308)',
-                  }}
-                />
-              </div>
-            </div>
-
-            {/* 3 Bottom Cards */}
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
-                gap: '6px',
-                width: '100%',
-                flex: 1,
-                boxSizing: 'border-box',
-              }}
-            >
-              {BOTTOM_STATS.map((stat) => (
-                <div
-                  key={stat.label}
-                  style={{
-                    background: '#0d0d0d',
-                    border: '1px solid rgba(250,204,21,0.45)',
-                    borderRadius: '10px',
-                    padding: '7px 10px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'center',
-                    minWidth: 0,
-                    boxSizing: 'border-box',
-                  }}
-                >
-                  <p
-                    className="font-display font-mono-tabular"
-                    style={{
-                      fontSize: '13.5px',
-                      fontWeight: 700,
-                      lineHeight: 1.15,
-                      color: '#facc15',
-                    }}
-                  >
-                    {stat.value}
-                  </p>
-                  <p
-                    style={{
-                      marginTop: '2px',
-                      fontSize: '8.5px',
-                      fontWeight: 500,
-                      lineHeight: 1.2,
-                      color: '#d4d4d8',
-                      whiteSpace: 'nowrap',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                    }}
-                  >
-                    {stat.label}
-                  </p>
-                </div>
-              ))}
+                <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Request Domain Metrics</span>
+              </a>
             </div>
           </div>
         </div>
       </div>
-
-      <p className="mt-1.5 text-center text-[10px] tracking-wide text-zinc-400 md:hidden">
-        Swipe left/right to view full card
-      </p>
     </section>
   );
 }

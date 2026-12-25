@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Mail, MessageCircle } from 'lucide-react';
 import { AGENCY_CONTACT } from '../data/agencyData';
 
 interface ContactFooterProps {
@@ -37,7 +37,7 @@ export default function ContactFooter({ onOpenContact }: ContactFooterProps) {
         </div>
       </section>
 
-      {/* Quiet Editorial Footer (no email or WhatsApp numbers displayed here) */}
+      {/* Compact Editorial Footer (single display of email & WhatsApp contact details) */}
       <footer className="bg-[#09090B] py-12">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
@@ -50,6 +50,24 @@ export default function ContactFooter({ onOpenContact }: ContactFooterProps) {
                 {AGENCY_CONTACT.founder} since {AGENCY_CONTACT.since}. Built for real organic search
                 traffic and clean link velocity.
               </p>
+              <div className="mt-4 flex flex-col gap-2 text-xs text-zinc-300">
+                <a
+                  href={`mailto:${AGENCY_CONTACT.email}`}
+                  className="inline-flex w-fit items-center gap-2 transition-colors hover:text-[#E5C158]"
+                >
+                  <Mail className="h-3.5 w-3.5 shrink-0 text-[#D4AF37]" aria-hidden="true" />
+                  <span>{AGENCY_CONTACT.email}</span>
+                </a>
+                <a
+                  href={AGENCY_CONTACT.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-fit items-center gap-2 font-mono-tabular transition-colors hover:text-[#E5C158]"
+                >
+                  <MessageCircle className="h-3.5 w-3.5 shrink-0 text-[#10B981]" aria-hidden="true" />
+                  <span>{AGENCY_CONTACT.whatsappDisplay}</span>
+                </a>
+              </div>
             </div>
 
             <div className="md:col-span-3">

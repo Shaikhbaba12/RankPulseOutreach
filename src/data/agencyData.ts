@@ -11,6 +11,7 @@ export interface ServiceItem {
 export interface PlacementSite {
   id: string;
   website: string;
+  domain: string;
   niche: string;
   category: 'Tech & SaaS' | 'Business & Marketing' | 'Lifestyle & Home' | 'Entertainment & Media';
   da: number;
@@ -20,6 +21,7 @@ export interface PlacementSite {
   notes: string;
   turnaround: string;
   price: string;
+  priceUsd: string;
   status: 'Available';
 }
 
@@ -61,10 +63,43 @@ export const AGENCY_CONTACT = {
   founderImageUrl: '/founder-portrait.jpg',
   founderCardFallbackUrl: '/founder-card.jpg',
   email: 'inboxreachmarketing@gmail.com',
-  whatsappDisplay: '03123480192',
-  whatsappCopyValue: '03123480192',
-  whatsappHref: 'https://wa.me/923123480192',
+  whatsappDisplay: '03377284042',
+  whatsappCopyValue: '03377284042',
+  whatsappHref: 'https://wa.me/923377284042',
 };
+
+export function buildWhatsAppQuoteHref(
+  domain?: string,
+  niche?: string,
+  priceUsd?: string
+): string {
+  if (!domain) {
+    return `${AGENCY_CONTACT.whatsappHref}?text=${encodeURIComponent(
+      `Hi Sikandar, I would like a USD quote and vetted site list from RankPulse Outreach.`
+    )}`;
+  }
+
+  const pricePart = priceUsd ? ` Price: ${priceUsd} USD.` : '';
+  const nichePart = niche ? ` Niche: ${niche}.` : '';
+  const message = `Hi Sikandar, I'd like to order a guest post placement on ${domain} via RankPulse Outreach.${nichePart}${pricePart} Please share live availability and turnaround.`;
+  return `${AGENCY_CONTACT.whatsappHref}?text=${encodeURIComponent(message)}`;
+}
+
+export interface MarqueeEntry {
+  label: string;
+  kind: 'domain' | 'highlight' | 'speed';
+}
+
+export const MARQUEE_ITEMS: MarqueeEntry[] = [
+  { label: 'stellaswardrobe.com', kind: 'domain' },
+  { label: 'Dofollow', kind: 'highlight' },
+  { label: 'hogfurniture.co/blogs', kind: 'domain' },
+  { label: '2–5 Days TAT', kind: 'speed' },
+  { label: 'nerdbot.com', kind: 'domain' },
+  { label: 'Dofollow', kind: 'highlight' },
+  { label: 'dutable.com', kind: 'domain' },
+  { label: '2–5 Days TAT', kind: 'speed' },
+];
 
 export const FOUNDER_PROFILE = {
   label: 'FOUNDER & CEO',
@@ -145,8 +180,25 @@ export const SERVICES: ServiceItem[] = [
 
 export const SAMPLE_PLACEMENTS: PlacementSite[] = [
   {
+    id: 'stellaswardrobe',
+    website: 'stellaswardrobe.com',
+    domain: 'stellaswardrobe.com',
+    niche: 'Lifestyle & Fashion',
+    category: 'Lifestyle & Home',
+    da: 46,
+    dr: 42,
+    estTraffic: '18,000/mo*',
+    trafficValue: 18000,
+    notes: 'Fashion & Lifestyle • Do-Follow',
+    turnaround: '2–5 Days',
+    price: '$230',
+    priceUsd: '$230',
+    status: 'Available',
+  },
+  {
     id: 'hogfurniture',
     website: 'HOG Furniture • /blogs',
+    domain: 'hogfurniture.co/blogs',
     niche: 'Lifestyle & Home',
     category: 'Lifestyle & Home',
     da: 42,
@@ -155,40 +207,14 @@ export const SAMPLE_PLACEMENTS: PlacementSite[] = [
     trafficValue: 12000,
     notes: 'Home Decor • Do-Follow',
     turnaround: '3–5 Days',
-    price: 'Custom',
-    status: 'Available',
-  },
-  {
-    id: 'instrumentalfx',
-    website: 'instrumentalfx.co',
-    niche: 'Entertainment & Media',
-    category: 'Entertainment & Media',
-    da: 49,
-    dr: 45,
-    estTraffic: '35,000/mo*',
-    trafficValue: 35000,
-    notes: 'Music & Tech • Real Traffic',
-    turnaround: '3–5 Days',
-    price: 'Custom',
-    status: 'Available',
-  },
-  {
-    id: 'vibromedia',
-    website: 'vibromedia.com',
-    niche: 'Business & Marketing',
-    category: 'Business & Marketing',
-    da: 53,
-    dr: 48,
-    estTraffic: '22,000/mo*',
-    trafficValue: 22000,
-    notes: 'Digital Media • Indexed',
-    turnaround: '2–5 Days',
-    price: 'Custom',
+    price: '$40',
+    priceUsd: '$40',
     status: 'Available',
   },
   {
     id: 'nerdbot',
     website: 'nerdbot.com',
+    domain: 'nerdbot.com',
     niche: 'Entertainment & Tech',
     category: 'Entertainment & Media',
     da: 64,
@@ -197,26 +223,14 @@ export const SAMPLE_PLACEMENTS: PlacementSite[] = [
     trafficValue: 115000,
     notes: 'High-Traffic Media · Do-Follow',
     turnaround: '3–7 Days',
-    price: 'Custom',
-    status: 'Available',
-  },
-  {
-    id: 'programminginsider',
-    website: 'programminginsider.com',
-    niche: 'Entertainment & Business',
-    category: 'Entertainment & Media',
-    da: 69,
-    dr: 73,
-    estTraffic: '185,000/mo',
-    trafficValue: 185000,
-    notes: 'Google News · Authority PR',
-    turnaround: '3–5 Days',
-    price: 'Custom',
+    price: '$30',
+    priceUsd: '$30',
     status: 'Available',
   },
   {
     id: 'dutable',
     website: 'dutable.com',
+    domain: 'dutable.com',
     niche: 'Tech & SaaS',
     category: 'Tech & SaaS',
     da: 48,
@@ -225,7 +239,8 @@ export const SAMPLE_PLACEMENTS: PlacementSite[] = [
     trafficValue: 14200,
     notes: 'SaaS & Guides · Do-Follow',
     turnaround: '2–5 Days',
-    price: 'Custom',
+    price: '$15',
+    priceUsd: '$15',
     status: 'Available',
   },
 ];
